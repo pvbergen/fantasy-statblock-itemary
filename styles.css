@@ -1,0 +1,13 @@
+.itemary-waiting {
+	color: var(--text-muted);
+	font-style: italic;
+}
+
+.itemary-pane-search {
+	width: 100%;
+	margin-bottom: var(--size-4-3);
+}
+
+.itemary-suggestion-path {
+	color: var(--text-muted);
+}

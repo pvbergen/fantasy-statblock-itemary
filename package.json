@@ -1,0 +1,20 @@
+{
+	"name": "fantasy-statblock-itemary",
+	"version": "0.1.0",
+	"description": "Items for Fantasy Statblocks: itemblocks, item notes and item layouts",
+	"main": "main.js",
+	"private": true,
+	"scripts": {
+		"dev": "node esbuild.config.mjs",
+		"build": "tsc --noEmit && node esbuild.config.mjs production",
+		"test": "node esbuild.config.mjs test && node --test build-test/*.mjs"
+	},
+	"license": "MIT",
+	"devDependencies": {
+		"@types/node": "^26.6.12",
+		"builtin-modules": "^5.5.0",
+		"esbuild": "^0.28.2",
+		"obsidian": "^1.16.0",
+		"typescript": "^7.0.2"
+	}
+}

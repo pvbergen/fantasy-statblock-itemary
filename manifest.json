@@ -1,0 +1,9 @@
+{
+	"id": "fantasy-statblock-itemary",
+	"name": "Fantasy Statblock Itemary",
+	"version": "0.1.0",
+	"minAppVersion": "1.5.0",
+	"description": "Items for Fantasy Statblocks: itemblock code blocks, items from notes, and item layouts of their own.",
+	"author": "Philippe von Bergen",
+	"isDesktopOnly": false
+}
