@@ -43,3 +43,12 @@ npm install
 npm test          # unit tests (Node)
 npm run build     # type check and main.js
 ```
+
+## Releasing
+
+```
+npm version patch      # or minor: updates package.json, manifest.json, versions.json, commits and tags
+git push --follow-tags # the "Release" workflow tests, builds and publishes the release
+```
+
+Install a release with [BRAT](https://github.com/TfTHacker/obsidian42-brat) until the plugin is in the community list.
