@@ -12,7 +12,8 @@ import { BUILT_IN_ID, builtInLayout } from "./layouts";
 import { ItemarySettingTab } from "./settings";
 import { ItemSuggester } from "./suggest";
 import {
-	REQUIRED_API,
+	API_VERSION,
+	supportsApi,
 	type FantasyStatblocksApi,
 	type Item,
 	type Layout,
@@ -181,7 +182,7 @@ export default class ItemaryPlugin extends Plugin {
 		if (this.#connectTimer != null) window.clearInterval(this.#connectTimer);
 		this.#connectTimer = null;
 		const started = Date.now();
-		const ready = () => REQUIRED_API.every((key) => this.fs?.[key]) && this.fs != this.connected;
+		const ready = () => supportsApi(this.fs) && this.fs != this.connected;
 		if (ready() || (this.fs && this.fs == this.connected)) {
 			this.connect(warn);
 			return;
@@ -198,11 +199,13 @@ export default class ItemaryPlugin extends Plugin {
 	private connect(warn: boolean) {
 		const api = this.fs;
 		if (api && api == this.connected) return;
-		if (!api || !REQUIRED_API.every((key) => api[key])) {
+		const version = (api as FantasyStatblocksApi | null | undefined)?.pluginApiVersion;
+		if (!supportsApi(api)) {
 			this.connected = null;
 			if (warn) {
 				new Notice(
-					"Fantasy Statblock Itemary needs Fantasy Statblocks with the plugin API (renderStatblock, editLayout)."
+					`Fantasy Statblock Itemary needs Fantasy Statblocks with the plugin API, version ${API_VERSION}` +
+						(version ? ` (this one has version ${version}).` : ".")
 				);
 			}
 			return;

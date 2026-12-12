@@ -2,7 +2,7 @@
 
 Items for [Fantasy Statblocks](https://github.com/Obsidian-TTRPG-Community/fantasy-statblocks): `itemblock` code blocks, items read from notes, and item layouts of their own. Fantasy Statblocks renders them; this plugin keeps the items and layouts.
 
-Requires a Fantasy Statblocks version with the plugin API (`renderStatblock`, `editLayout`, `setLayoutStyles`, `transformLinks`).
+Requires Fantasy Statblocks with the plugin API, version 1 (`pluginApiVersion`). Until it's part of a Fantasy Statblocks release, install the `develop` branch of [pvbergen/fantasy-statblocks](https://github.com/pvbergen/fantasy-statblocks/tree/develop). Without it the plugin shows a notice and stays inactive.
 
 ## Items
 

@@ -65,6 +65,8 @@ export interface EditLayoutOptions {
 }
 
 export interface FantasyStatblocksApi {
+	/** Version of the plugin API; raised on incompatible changes. */
+	pluginApiVersion?: number;
 	renderStatblock?(
 		el: HTMLElement,
 		input: { params: Record<string, unknown> } | { source: Item },
@@ -85,6 +87,9 @@ declare global {
 	}
 }
 
+/** Version of Fantasy Statblocks' plugin API this plugin is written for. */
+export const API_VERSION = 1;
+
 /** The API calls this plugin needs. */
 export const REQUIRED_API: (keyof FantasyStatblocksApi)[] = [
 	"renderStatblock",
@@ -92,3 +97,8 @@ export const REQUIRED_API: (keyof FantasyStatblocksApi)[] = [
 	"setLayoutStyles",
 	"transformLinks"
 ];
+
+/** Whether Fantasy Statblocks offers the plugin API this plugin needs. */
+export function supportsApi(api: FantasyStatblocksApi | undefined): api is FantasyStatblocksApi {
+	return api?.pluginApiVersion == API_VERSION && REQUIRED_API.every((key) => api[key]);
+}
