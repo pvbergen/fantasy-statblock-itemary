@@ -1,6 +1,6 @@
 {
 	"name": "fantasy-statblock-itemary",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "Items for Fantasy Statblocks: itemblocks, item notes and item layouts",
 	"main": "main.js",
 	"private": true,
