@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { Itemary } from "../src/itemary";
 import { blockAround, layoutKeys } from "../src/blocks";
-import { builtInLayout, copyName, freeName, hasJavaScript, importLayout } from "../src/layouts";
+import { builtInLayout, copyName, freeName, hasJavaScript, importLayout, subheadingCode } from "../src/layouts";
 
 test("items from notes: add, rename, remove, notify", () => {
 	const itemary = new Itemary();
@@ -79,4 +79,28 @@ test("layout names and imports", () => {
 	assert.match(importLayout("{", layouts) as string, /Not a layout file/);
 	assert.match(importLayout("{}", layouts) as string, /no blocks/);
 	assert.ok(hasJavaScript([{ id: "g", type: "ifelse", conditions: [{ condition: "", nested: [{ id: "j", type: "javascript" }] }] }]));
+});
+
+test("subheading lines as JavaScript blocks", () => {
+	const created: { cls?: string; text: string; style?: string } = { text: "" };
+	(globalThis as any).createDiv = (o: { cls?: string }) => {
+		created.cls = o.cls;
+		return {
+			createEl: (_tag: string, opts: { text: string }) => (created.style = opts.text),
+			appendText: (t: string) => (created.text += t)
+		};
+	};
+	const code = subheadingCode('return [item.type, monster.rarity].join(", ");');
+	const run = (names: string[], entry: object) => new Function(...names, "property", code)(...names.map(() => entry), null);
+	run(["monster", "item"], { type: "Ring", rarity: "rare" });
+	assert.equal(created.text, "Ring, rare");
+	assert.equal(created.cls, "subheading");
+	assert.match(created.style!, /^:where\(/);
+	created.text = "";
+	// Plain Fantasy Statblocks passes only `monster`.
+	run(["monster"], { type: "Wand", rarity: "common" });
+	assert.equal(created.text, "Wand, common");
+	// Nothing to show: no element.
+	const empty = subheadingCode('return "";');
+	assert.equal(new Function("monster", "property", empty)({}, null), undefined);
 });

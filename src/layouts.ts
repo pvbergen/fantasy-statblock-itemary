@@ -26,6 +26,36 @@ if (item.type) {
 if (item.rarity) parts.push(String(item.rarity));
 return parts.join(", ");`;
 
+/** Style of a subheading block, as a default (zero specificity) so themes and snippets win. */
+const SUBHEADING_STYLE =
+	":where(.obsidian-statblock-plugin .subheading) { font-weight: var(--active-subheading-font-weight); " +
+	"font-style: var(--active-subheading-font-style); font-size: var(--active-subheading-font-size); " +
+	"font-family: var(--active-subheading-font-family); color: var(--active-subheading-font-color); margin: 0; }";
+
+/**
+ * Code of a JavaScript block that shows a line like a subheading block:
+ * `body` returns the text (with `monster` and `item`). Fantasy Statblocks'
+ * subheadings have no callback, so lines built in code use this.
+ */
+export function subheadingCode(body: string): string {
+	const indented = body
+		.trim()
+		.split("\n")
+		.map((line) => `    ${line}`)
+		.join("\n");
+	return [
+		"// Subheading line, styled like a subheading block.",
+		"const text = ((monster, item) => {",
+		indented,
+		'})(monster, typeof item !== "undefined" ? item : monster);',
+		'if (text == null || String(text).trim() === "") return;',
+		'const el = createDiv({ cls: "subheading" });',
+		`el.createEl("style", { text: ${JSON.stringify(SUBHEADING_STYLE)} });`,
+		"el.appendText(String(text));",
+		"return el;"
+	].join("\n");
+}
+
 const ATTUNEMENT =
 	'const a = item.attunement; if (a === true || a === 1 || a === "1" || a === "true") return "required"; if (!a || a === "0" || a === "false") return "no"; return String(a);';
 
@@ -51,12 +81,11 @@ export function builtInLayout(): Layout {
 					nested: [
 						{ type: "heading", id: newId(), properties: ["name"], conditioned: true, size: 1 },
 						{
-							type: "subheading",
+							type: "javascript",
 							id: newId(),
 							properties: ["type", "subtype", "rarity"],
 							conditioned: true,
-							separator: ", ",
-							callback: SUBHEADING
+							code: subheadingCode(SUBHEADING)
 						}
 					]
 				},
